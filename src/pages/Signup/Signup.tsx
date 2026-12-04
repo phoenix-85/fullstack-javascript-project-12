@@ -51,8 +51,8 @@ function Signup() {
 
       <form onSubmit={form.onSubmit(handleSubmit)}>
         <TextInput
-          label={t('user.labels.username')}
-          placeholder={t('user.labels.username')}
+          label={t('user.labels.signupName')}
+          placeholder={t('user.labels.signupName')}
           key={form.key('username')}
           {...form.getInputProps('username')}
         />

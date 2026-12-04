@@ -46,9 +46,10 @@
       "signup": "Регистрация"
     },
     "labels": {
-      "username": "Ваш ник",
+      "loginName": "Ваш ник",
+      "signupName": "Имя пользователя",
       "password": "Пароль",
-      "confirmPassword": "Подтверждение пароля"
+      "confirmPassword": "Подтвердите пароль"
     },
     "errors": {
       "emptyUsername": "Не заполнено имя пользователя",

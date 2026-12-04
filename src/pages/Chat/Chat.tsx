@@ -11,7 +11,7 @@ function Chat() {
   useSubscribeMessages();
 
   return (
-    <Box bdrs="lg" bg="blue.2">
+    <Box bdrs="lg" bg="blue.3">
       <Splitter withHandle={false} h="70vh" p="xs" handleColor="transparent">
         <Splitter.Pane defaultSize={30} min={20}>
           <ChannelList />

@@ -54,14 +54,14 @@ function ChannelList() {
   }
 
   return (
-    <Box bdrs="lg" bg="gray.3" p="xl" h="100%">
+    <Box h="100%">
       <Stack justify="space-between" h="100%">
         <Stack gap="xs">
           {isSuccess &&
             channels?.map((channel) => (
               <Group key={channel.id} gap="xs" wrap="nowrap">
                 <Button
-                  bg={channel.id === activeChannelId ? 'white' : 'transparent'}
+                  bg={channel.id === activeChannelId ? 'black' : 'transparent'}
                   onClick={() => setActiveChannel(channel.id)}
                 >
                   # {channel.name}
