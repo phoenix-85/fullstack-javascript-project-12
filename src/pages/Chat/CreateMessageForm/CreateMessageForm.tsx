@@ -31,6 +31,7 @@ function CreateMessageForm() {
             autoFocus
             name="message"
             w="75%"
+            aria-label={t('message.labels.body')}
             key={form.key('message')}
             {...form.getInputProps('message')}
           />

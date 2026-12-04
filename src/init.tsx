@@ -6,9 +6,10 @@ import { Socket } from 'socket.io-client';
 
 import resources from '../public/locales';
 import App from './app/App';
+import { SocketProvider } from './app/socket';
+import { resetChatStore } from './store';
 
 const logSocket = debug('chat:socket');
-const client = new QueryClient();
 
 export const init = async (socket: Socket) => {
   const i18n = i18next.createInstance();
@@ -18,12 +19,17 @@ export const init = async (socket: Socket) => {
     fallbackLng: 'ru',
   });
 
+  resetChatStore();
   socket.on('newMessage', logSocket);
+
+  const client = new QueryClient();
 
   return (
     <QueryClientProvider client={client}>
       <I18nextProvider i18n={i18n}>
-        <App />
+        <SocketProvider value={socket}>
+          <App />
+        </SocketProvider>
       </I18nextProvider>
     </QueryClientProvider>
   );

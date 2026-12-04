@@ -55,7 +55,12 @@ function RenameChannelForm({ channel }: { channel: ChannelData }) {
 
   return (
     <form onSubmit={form.onSubmit(handleSubmit)}>
-      <TextInput data-autofocus key={form.key('name')} {...form.getInputProps('name')} />
+      <TextInput
+        data-autofocus
+        aria-label={t('channel.labels.name')}
+        key={form.key('name')}
+        {...form.getInputProps('name')}
+      />
 
       <Group justify="flex-end" mt="md">
         <Button type="submit" disabled={isPending}>
