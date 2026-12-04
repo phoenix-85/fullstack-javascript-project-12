@@ -1,7 +1,6 @@
-import { Box, Button, Loader, Menu, Stack, Text } from '@mantine/core';
+import { Box, Button, Group, Loader, Menu, Stack, Text } from '@mantine/core';
 import { modals } from '@mantine/modals';
 import { notifications } from '@mantine/notifications';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ChannelData } from '../../../api/types';
