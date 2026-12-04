@@ -1,6 +1,7 @@
 import { Button, Card, Group, PasswordInput, Text, TextInput } from '@mantine/core';
 import { isNotEmpty, useForm } from '@mantine/form';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 
 import { useLogin } from '../../hooks/useLogin';
 
@@ -37,9 +38,9 @@ function Login() {
   return (
     <Card w={350} withBorder>
       <Group justify="flex-end" mb="xs">
-        <a href="/signup">
+        <Link to="/signup">
           <Text size="xs">{t('user.actions.signup')}</Text>
-        </a>
+        </Link>
       </Group>
 
       <form onSubmit={form.onSubmit(handleSubmit)}>

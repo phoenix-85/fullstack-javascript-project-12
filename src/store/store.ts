@@ -2,7 +2,6 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
 import { ChannelData } from '../api/types';
-
 import { ChatStore } from './types';
 
 const initialState = {
@@ -26,5 +25,9 @@ const useChatStore = create<ChatStore>()(
     persistOptions
   )
 );
+
+export const resetChatStore = () => {
+  useChatStore.setState(initialState);
+};
 
 export default useChatStore;
