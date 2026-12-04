@@ -13,7 +13,6 @@ import AddChannelForm from './AddChannelForm';
 import RenameChannelForm from './RenameChannelForm';
 
 function ChannelList() {
-  const [contextChannel, setContextChannel] = useState<ChannelData>();
   const [activeChannelId, setActiveChannel] = useActiveChannel();
   const { data: channels, error, isLoading, isError, isSuccess } = useFetchChannels();
   const { mutate: removeChannel } = useDeleteChannel();
@@ -21,29 +20,21 @@ function ChannelList() {
 
   const addChannel = () => modals.open({ children: <AddChannelForm /> });
 
-  const renameChannel = () => {
-    if (!contextChannel) {
-      return;
-    }
-    modals.open({ children: <RenameChannelForm channel={contextChannel} /> });
-  };
+  const renameChannel = (channel: ChannelData) =>
+    modals.open({ children: <RenameChannelForm channel={channel} /> });
 
-  const deleteChannel = () =>
+  const deleteChannel = (channel: ChannelData) =>
     modals.openConfirmModal({
       title: t('channel.actions.removeTitle'),
-      children: <Text>{t('channel.actions.removeConfirm', { name: contextChannel?.name })}</Text>,
+      children: <Text>{t('channel.actions.removeConfirm', { name: channel.name })}</Text>,
       labels: { confirm: t('ui.buttons.remove'), cancel: t('ui.buttons.cancel') },
       onConfirm: () => {
-        if (!contextChannel) {
-          return;
-        }
-        removeChannel(contextChannel.id, {
+        removeChannel(channel.id, {
           onSuccess: () => {
             notifications.show({
               message: t('channel.notifications.success.removed'),
             });
             setActiveChannel('1');
-            setContextChannel(undefined);
           },
           onError: () => {
             notifications.show({
