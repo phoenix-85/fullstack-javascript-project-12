@@ -57,37 +57,44 @@ function ChannelList() {
   return (
     <Box bdrs="lg" bg="gray.3" p="xl" h="100%">
       <Stack justify="space-between" h="100%">
-        <Menu shadow="md" width={200}>
-          <Menu.ContextMenu>
-            <Stack>
-              {isSuccess &&
-                channels?.map((channel) => (
-                  <Button
-                    key={channel.id}
-                    bg={channel.id === activeChannelId ? 'white' : 'transparent'}
-                    onClick={() => setActiveChannel(channel.id)}
-                    onContextMenu={() => {
-                      setActiveChannel(channel.id);
-                      setContextChannel(channel);
-                    }}
-                  >
-                    # {channel.name}
-                  </Button>
-                ))}
-            </Stack>
-          </Menu.ContextMenu>
+        <Stack gap="xs">
+          {isSuccess &&
+            channels?.map((channel) => (
+              <Group key={channel.id} gap="xs" wrap="nowrap">
+                <Button
+                  bg={channel.id === activeChannelId ? 'white' : 'transparent'}
+                  onClick={() => setActiveChannel(channel.id)}
+                >
+                  # {channel.name}
+                </Button>
 
-          <Menu.Dropdown>
-            <Menu.Item onClick={renameChannel}>{t('channel.actions.rename')}</Menu.Item>
+                <Menu>
+                  <Menu.Target>
+                    <Button variant="subtle" p="xs" aria-label={t('channel.actions.manage')}>
+                      ⋮
+                    </Button>
+                  </Menu.Target>
 
-            <Menu.Item color="red" disabled={!contextChannel?.removable} onClick={deleteChannel}>
-              {t('channel.actions.remove')}
-            </Menu.Item>
-          </Menu.Dropdown>
-        </Menu>
+                  <Menu.Dropdown>
+                    <Menu.Item onClick={() => renameChannel(channel)}>
+                      {t('channel.actions.rename')}
+                    </Menu.Item>
+
+                    <Menu.Item
+                      color="red"
+                      disabled={!channel.removable}
+                      onClick={() => deleteChannel(channel)}
+                    >
+                      {t('channel.actions.remove')}
+                    </Menu.Item>
+                  </Menu.Dropdown>
+                </Menu>
+              </Group>
+            ))}
+        </Stack>
 
         <Button size="xs" onClick={addChannel}>
-          {t('channel.actions.add')}
+          +
         </Button>
       </Stack>
     </Box>
