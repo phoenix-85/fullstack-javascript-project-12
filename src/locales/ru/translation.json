@@ -1,35 +1,28 @@
 {
-  "ui": {
-    "buttons": {
-      "remove": "Удалить",
-      "cancel": "Отмена"
-    }
-  },
   "channel": {
     "actions": {
       "add": "Добавить канал",
-      "rename": "Переименовать канал",
+      "manage": "Управление каналом",
       "remove": "Удалить канал",
+      "removeConfirm": "Удалить канал {{ name }}?",
       "removeTitle": "Удаление канала",
-      "removeConfirm": "Удалить канал {{ name }}?"
+      "rename": "Переименовать канал"
     },
     "errors": {
       "exists": "Канал с таким названием уже существует",
       "hasLength": "От {{ min }} до {{ max }} символов"
-
     },
     "labels": {
       "name": "Имя канала"
     },
     "notifications": {
+      "errors": {
+        "network": "Сеть недоступна"
+      },
       "success": {
         "added": "Канал создан",
-        "renamed": "Канал переименован",
-        "removed": "Канал удален"
-      },
-      "errors": {
-        "network": "Сеть недоступна",
-        "download": "Ошибка загрузки данных"
+        "removed": "Канал удален",
+        "renamed": "Канал переименован"
       }
     },
     "statuses": {
@@ -45,24 +38,30 @@
       "body": "Новое сообщение"
     }
   },
+  "ui": {
+    "buttons": {
+      "cancel": "Отмена",
+      "remove": "Удалить"
+    }
+  },
   "user": {
     "actions": {
       "login": "Войти",
       "logout": "Выйти",
       "signup": "Регистрация"
     },
-    "labels": {
-      "loginName": "Ваш ник",
-      "signupName": "Имя пользователя",
-      "password": "Пароль",
-      "confirmPassword": "Подтвердите пароль"
-    },
     "errors": {
-      "emptyUsername": "Не заполнено имя пользователя",
+      "confirmPassword": "Пароли должны совпадать",
       "emptyPassword": "Не указан пароль",
+      "emptyUsername": "Не заполнено имя пользователя",
       "lengthUsername": "От {{ min }} до {{ max }} символов",
-      "minLengthPassword": "Не менее {{ min }} символов",
-      "confirmPassword": "Пароли должны совпадать"
+      "minLengthPassword": "Не менее {{ min }} символов"
+    },
+    "labels": {
+      "confirmPassword": "Подтвердите пароль",
+      "loginName": "Ваш ник",
+      "password": "Пароль",
+      "signupName": "Имя пользователя"
     }
   }
 }
