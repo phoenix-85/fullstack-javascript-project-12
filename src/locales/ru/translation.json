@@ -37,6 +37,9 @@
   "message": {
     "actions": {
       "send": "Отправить"
+    },
+    "labels": {
+      "body": "Новое сообщение"
     }
   },
   "user": {

@@ -4,14 +4,14 @@ import i18next from 'i18next';
 import { I18nextProvider, initReactI18next } from 'react-i18next';
 import { Socket } from 'socket.io-client';
 
-import resources from '../public/locales';
+import resources from './locales';
 import App from './app/App';
 import { SocketProvider } from './app/socket';
 import { resetChatStore } from './store';
 
 const logSocket = debug('chat:socket');
 
-export const init = async (socket: Socket) => {
+const init = async (socket: Socket) => {
   const i18n = i18next.createInstance();
 
   await i18n.use(initReactI18next).init({
