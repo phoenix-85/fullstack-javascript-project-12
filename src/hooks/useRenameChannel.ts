@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import filter from 'leo-profanity';
 
 import { renameChannel } from '../api/channels';
 import { useActiveChannel } from './useActiveChannel';
@@ -10,7 +11,7 @@ export const useRenameChannel = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (name: string) => renameChannel(channelId, name, token),
+    mutationFn: (name: string) => renameChannel(channelId, filter.clean(name), token),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['channels'] }),
   });
 };
