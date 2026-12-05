@@ -18,6 +18,9 @@
       "hasLength": "От {{ min }} до {{ max }} символов"
 
     },
+    "labels": {
+      "name": "Имя канала"
+    },
     "notifications": {
       "success": {
         "added": "Канал создан",

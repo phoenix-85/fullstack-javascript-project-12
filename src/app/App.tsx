@@ -2,11 +2,13 @@ import { MantineProvider } from '@mantine/core';
 import '@mantine/core/styles.css';
 import '@mantine/notifications/styles.css';
 import { ModalsProvider } from '@mantine/modals';
-import { RouterProvider } from 'react-router';
+import { DataRouter, RouterProvider } from 'react-router';
 
-import router from './router';
+type AppProps = {
+  router: DataRouter;
+};
 
-const App = () => (
+const App = ({ router }: AppProps) => (
   <MantineProvider>
     <ModalsProvider>
       <RouterProvider router={router} />
