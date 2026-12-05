@@ -70,7 +70,7 @@ function ChannelList() {
                 <Menu>
                   <Menu.Target>
                     <Button variant="subtle" p="xs" aria-label={t('channel.actions.manage')}>
-                      ⋮
+                      {t('channel.actions.manage')}
                     </Button>
                   </Menu.Target>
 
